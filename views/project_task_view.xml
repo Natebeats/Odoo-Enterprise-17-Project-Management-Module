@@ -1,0 +1,46 @@
+<odoo>
+    <!-- Form-View -->
+    <record id="view_task_form_ticket_combined" model="ir.ui.view">
+        <field name="name">project.task.form.ticketinfo.subtasks</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority" eval="120"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//group[.//field[@name='project_id']]/field[@name='project_id']" position="before">
+                <field name="identifier" placeholder="Ticketbezeichnung eingeben…"/>
+                <field name="ticket_number"/>
+            </xpath>
+
+            <xpath expr="//page[@name='sub_tasks_page']//field[@name='child_ids']" position="replace">
+                <field name="child_ids"
+                    widget="one2many_list"
+                    context="{
+                        'default_project_id': project_id,
+                        'default_display_in_project': False,
+                        'default_user_ids': user_ids,
+                        'default_parent_id': id,
+                        'default_partner_id': partner_id
+                    }"> 
+
+                    <tree editable="bottom" open_form_view="1">
+                        <field name="identifier"/>
+                        <field name="user_ids" widget="many2many_avatar_user"/>
+                    </tree>
+                </field>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kanban-View -->
+    <record id="project_task_kanban_inherit_no_quick_create" model="ir.ui.view">
+        <field name="name">project.task.kanban.no.quick.create</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="quick_create">false</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

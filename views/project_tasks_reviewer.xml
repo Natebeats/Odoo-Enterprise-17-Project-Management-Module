@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_task_form2_form_inherit" model="ir.ui.view">
+            <field name="name">project.task.form.reviewer</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_ids']" position="after">
+                    <field name="reviewers"
+                           string="Reviewers"
+                           widget="many2many_avatar_user"/>
+                    <field name="mr_url"
+                           sting="Merge Request URL"
+                           widget="url"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
